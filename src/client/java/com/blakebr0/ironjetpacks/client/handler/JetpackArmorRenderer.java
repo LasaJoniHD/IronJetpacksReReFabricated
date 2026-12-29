@@ -41,12 +41,12 @@ public final class JetpackArmorRenderer implements ArmorRenderer {
         ArmorRenderer.submitTransformCopyingModel(
                 contextModel, state, model, state, true, collector, poseStack,
                 model.renderType(BASE_TEXTURE), light, OverlayTexture.NO_OVERLAY,
-                color, null, 0, null
+                color, null, 0
         );
         ArmorRenderer.submitTransformCopyingModel(
                 contextModel, state, model, state, true, collector, poseStack,
                 model.renderType(OVERLAY_TEXTURE), light, OverlayTexture.NO_OVERLAY,
-                0xFFFFFFFF, null, 0, null
+                0xFFFFFFFF, null, 0
         );
     }
 
