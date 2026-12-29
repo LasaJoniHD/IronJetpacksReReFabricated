@@ -11,7 +11,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.ChatScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -33,7 +33,7 @@ public final class HudHandler {
     }
 
     public static void initialize() {
-        HudElementRegistry.addLast(ID, (graphics, delta) -> render(graphics));
+        HudElementRegistry.addLast(ID, graphics -> render(graphics));
     }
 
     private static void render(GuiGraphicsExtractor graphics) {
@@ -70,10 +70,10 @@ public final class HudHandler {
         var pose = graphics.pose();
         pose.pushMatrix();
         pose.scale(0.33F, 0.33F);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, HUD_TEXTURE,
+        graphics.blit(GuiPipeline.TEXTURED, HUD_TEXTURE,
                 xPos, yPos, 0, 0, 28, 156, 256, 256);
         int energyBar = getEnergyBarScaled(chest);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, HUD_TEXTURE,
+        graphics.blit(GuiPipeline.TEXTURED, HUD_TEXTURE,
                 xPos, 166 - energyBar + yPos - 10,
                 28, 156 - energyBar, 28, energyBar, 256, 256);
         pose.popMatrix();

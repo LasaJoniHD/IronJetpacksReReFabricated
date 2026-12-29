@@ -16,7 +16,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import org.lwjgl.glfw.GLFW;
 
 public final class KeybindHandler {
     private static KeyMapping keyEngine, keyHover, keyHUD, keyAscend, keyDescend, keyIncrementThrottle, keyDecrementThrottle;
@@ -28,13 +27,13 @@ public final class KeybindHandler {
 
     public static void initialize() {
         var category = KeyMapping.Category.register(IronJetpacks.id("keybindings"));
-        keyEngine = register(new KeyMapping("keybind.ironjetpacks.engine", GLFW.GLFW_KEY_V, category));
-        keyHover = register(new KeyMapping("keybind.ironjetpacks.hover", GLFW.GLFW_KEY_H, category));
+        keyEngine = register(new KeyMapping("keybind.ironjetpacks.engine", InputConstants.KEY_V, category));
+        keyHover = register(new KeyMapping("keybind.ironjetpacks.hover", InputConstants.KEY_H, category));
         keyHUD = register(new KeyMapping("keybind.ironjetpacks.hud", InputConstants.UNKNOWN.getValue(), category));
-        keyAscend = register(new KeyMapping("keybind.ironjetpacks.ascend", GLFW.GLFW_KEY_SPACE, category));
-        keyDescend = register(new KeyMapping("keybind.ironjetpacks.descend", GLFW.GLFW_KEY_LEFT_CONTROL, category));
-        keyIncrementThrottle = register(new KeyMapping("keybind.ironjetpacks.increment_throttle", GLFW.GLFW_KEY_PERIOD, category));
-        keyDecrementThrottle = register(new KeyMapping("keybind.ironjetpacks.decrement_throttle", GLFW.GLFW_KEY_COMMA, category));
+        keyAscend = register(new KeyMapping("keybind.ironjetpacks.ascend", InputConstants.KEY_SPACE, category));
+        keyDescend = register(new KeyMapping("keybind.ironjetpacks.descend", InputConstants.KEY_LCONTROL, category));
+        keyIncrementThrottle = register(new KeyMapping("keybind.ironjetpacks.increment_throttle", InputConstants.KEY_PERIOD, category));
+        keyDecrementThrottle = register(new KeyMapping("keybind.ironjetpacks.decrement_throttle", InputConstants.KEY_COMMA, category));
         connected = false;
     }
 
